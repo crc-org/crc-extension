@@ -112,21 +112,22 @@ describe('execPromise', () => {
     await expect(crcCli.execPromise(DUMMY_CMD, [], { env: undefined })).resolves.toBe('result');
   });
 
-  it('rejects with stderr content on non-zero exit code', async () => {
+  it('rejects with an Error containing stderr content on non-zero exit code', async () => {
     mockSpawn({ stderr: ['connection refused'], exitCode: 1 });
-    await expect(crcCli.execPromise(DUMMY_CMD, [], { logger: mockLogger, env: undefined })).rejects.toContain(
+    await expect(crcCli.execPromise(DUMMY_CMD, [], { logger: mockLogger, env: undefined })).rejects.toThrow(
       'connection refused',
     );
   });
 
-  it('includes both stdout and stderr in rejection on non-zero exit code', async () => {
+  it('includes both stdout and stderr in the rejection Error on non-zero exit code', async () => {
     mockSpawn({ stdout: ['partial output'], stderr: ['fatal error'], exitCode: 1 });
     try {
       await crcCli.execPromise(DUMMY_CMD, [], { env: undefined });
       expect.unreachable('should have rejected');
-    } catch (content) {
-      expect(content).toContain('partial output');
-      expect(content).toContain('fatal error');
+    } catch (error) {
+      expect(error).toBeInstanceOf(Error);
+      expect((error as Error).message).toContain('partial output');
+      expect((error as Error).message).toContain('fatal error');
     }
   });
 
@@ -201,7 +202,7 @@ describe('getPullSecretFilePath', () => {
 
   it('re-throws unexpected execPromise errors', async () => {
     mockSpawn({ stderr: 'connection refused\n' });
-    await expect(crcCli.getPullSecretFilePath()).rejects.toContain('connection refused');
+    await expect(crcCli.getPullSecretFilePath()).rejects.toThrow('connection refused');
   });
 });
 

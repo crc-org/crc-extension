@@ -93,7 +93,7 @@ export function execPromise(command: string, args?: string[], options?: ExecOpti
       if (stdErr && stdErr !== '') {
         content += stdErr + '\n';
       }
-      reject(content + error);
+      reject(new Error(content + error.message));
     });
 
     process.on('close', exitCode => {
@@ -106,7 +106,7 @@ export function execPromise(command: string, args?: string[], options?: ExecOpti
       }
 
       if (exitCode !== 0) {
-        reject(content);
+        reject(new Error(content));
       }
       resolve(stdOut.trim());
     });
@@ -160,7 +160,8 @@ export async function getPullSecretFilePath(): Promise<string | undefined> {
     }
     return undefined;
   } catch (error) {
-    if (typeof error === 'string' && error.toLowerCase().includes('no value set')) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.toLowerCase().includes('no value set')) {
       return undefined;
     }
     throw error;
