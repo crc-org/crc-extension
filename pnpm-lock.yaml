@@ -229,8 +229,8 @@ importers:
         specifier: ^17.15.0
         version: 17.15.0
       got:
-        specifier: ^16.2.0
-        version: 16.2.0
+        specifier: ^16.3.1
+        version: 16.3.1
       mkdirp:
         specifier: ^3.0.1
         version: 3.0.1
@@ -1205,8 +1205,8 @@ packages:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
     engines: {node: '>= 0.4'}
 
-  got@16.2.0:
-    resolution: {integrity: sha512-aOgWdlVL/pipu3Cqr9okwOdRZPsWwntgTup+eTn2fE1k4vky6oybjVUZxCSdAfOJkSxoyGKcGlgxf2+LcPdgVg==}
+  got@16.3.1:
+    resolution: {integrity: sha512-H3SyD3m+Fi6JFZumyYcoFsHBwQe0XJCjehROEK58rG9RYsKDjdAafvCuLJUCN8UkmeRSlGbm+ggO5s6pcMs75Q==}
     engines: {node: '>=22'}
 
   has-flag@4.0.0:
@@ -2759,7 +2759,7 @@ snapshots:
 
   gopd@1.2.0: {}
 
-  got@16.2.0:
+  got@16.3.1:
     dependencies:
       '@sindresorhus/is': 8.1.0
       byte-counter: 0.1.0
