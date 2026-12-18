@@ -134,7 +134,7 @@
     "@podman-desktop/tests-playwright": "1.31.0",
     "@types/adm-zip": "^0.6.0",
     "@types/node": "^24",
-    "@types/which": "^3.0.4",
+    "@types/which": "^3.0.5",
     "@vitest/coverage-v8": "^4.1.12",
     "adm-zip": "^0.6.1",
     "byline": "^5.0.0",
