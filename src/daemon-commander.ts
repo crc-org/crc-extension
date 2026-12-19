@@ -168,6 +168,10 @@ export class DaemonCommander {
         limit: 0,
       },
     });
+    // the daemon answers 201 when the pull secret is stored
+    if (!response.ok) {
+      throw new Error(response.body);
+    }
     return response.body;
   }
 

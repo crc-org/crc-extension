@@ -204,6 +204,28 @@ test('obtains pull secret from REST service using SSO token and starts successfu
   expect(updateStatus).toHaveBeenCalledWith('started');
 });
 
+test('does not start again when the pull secret could not be stored', async () => {
+  vi.mocked(crcCli.execPromise).mockResolvedValue('');
+  vi.spyOn(logProvider.crcLogProvider, 'startSendingLogs').mockResolvedValue();
+  const startDaemon = vi.spyOn(daemon.commander, 'start').mockRejectedValue(new Error('Failed to ask for pull secret'));
+  vi.mocked(crcCli.getPullSecretFilePath).mockResolvedValue(undefined);
+  vi.mocked(extensionApi.authentication.getSession).mockResolvedValue(undefined);
+  vi.mocked(extensionApi.window.showInputBox).mockResolvedValue('{"auths":{"reg.io":{"auth":"abc"}}}');
+  vi.spyOn(daemon.commander, 'pullSecretStore').mockRejectedValue(new Error('empty pull secret'));
+  const logger = { error: vi.fn() };
+
+  await expect(
+    startCrc(
+      { updateStatus: vi.fn() } as unknown as extensionApi.Provider,
+      logger as unknown as extensionApi.Logger,
+      { logUsage: vi.fn() } as unknown as extensionApi.TelemetryLogger,
+    ),
+  ).rejects.toThrow('Could not start without pullsecret');
+
+  expect(startDaemon).toHaveBeenCalledOnce();
+  expect(logger.error).toHaveBeenCalledWith(new Error('empty pull secret'));
+});
+
 // -------------------------------------------------------------------------
 // pull-secret-file validation tests
 // -------------------------------------------------------------------------
