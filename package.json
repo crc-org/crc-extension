@@ -142,7 +142,7 @@
     "copyfiles": "^2.4.1",
     "cross-env": "10.1.0",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "got": "^16.3.2",
     "mkdirp": "^3.0.1",
     "prettier": "^3.10.3",
